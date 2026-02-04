@@ -1,0 +1,122 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+            <h1 class="fade-in">Dashboard</h1>
+            <a href="{% url 'logout' %}" class="btn btn-secondary">Logout</a>
+        </div>
+
+        <!-- About Section -->
+        <div class="glass-card fade-in" style="margin-bottom: 40px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="color: var(--primary-color);">Profile Info</h3>
+                <a href="{% url 'edit_about' %}" class="btn-sm"><i class="fa-solid fa-pen"></i> Edit</a>
+            </div>
+            <div class="about-grid">
+                <div class="about-image">
+                    {% if about.profile_image %}
+                    <img src="{{ about.profile_image.url }}" alt="Profile"
+                        style="width: 100px; height: 100px; object-fit: cover;">
+                    {% else %}
+                    <div class="placeholder-profile" style="width: 100px; height: 100px; font-size: 2rem;"><i
+                            class="fa-solid fa-user"></i></div>
+                    {% endif %}
+                </div>
+                <div>
+                    <h4>{{ about.name|default:"No Name" }}</h4>
+                    <p style="color: var(--secondary-color);">{{ about.role|default:"No Role" }}</p>
+                    <p>{{ about.bio|truncatewords:20 }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills Section -->
+        <div style="margin-bottom: 40px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 class="section-title" style="margin: 0; position: static; transform: none; left: auto;">Skills</h3>
+                <a href="{% url 'add_skill' %}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Skill</a>
+            </div>
+            <div class="glass-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="text-align: left; padding: 10px;">Name</th>
+                            <th style="text-align: left; padding: 10px;">Category</th>
+                            <th style="text-align: right; padding: 10px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for skill in skills %}
+                        <tr style="border-bottom: 1px solid var(--glass-border);">
+                            <td style="padding: 10px;">{{ skill.name }}</td>
+                            <td style="padding: 10px;">{{ skill.get_category_display }}</td>
+                            <td style="text-align: right; padding: 10px;">
+                                <a href="{% url 'edit_skill' skill.pk %}"
+                                    style="color: var(--primary-color); margin-right: 10px;"><i
+                                        class="fa-solid fa-pen"></i></a>
+                                <form action="{% url 'delete_skill' skill.pk %}" method="post" style="display: inline;">
+                                    {% csrf_token %}
+                                    <button type="submit"
+                                        style="background: none; border: none; color: #ef4444; cursor: pointer;"
+                                        onclick="return confirm('Delete {{ skill.name }}?')"><i
+                                            class="fa-solid fa-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Projects Section -->
+        <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 class="section-title" style="margin: 0; position: static; transform: none; left: auto;">Projects
+                </h3>
+                <a href="{% url 'add_project' %}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add
+                    Project</a>
+            </div>
+            <div class="projects-grid">
+                {% for project in projects %}
+                <div class="project-card glass-card" style="position: relative;">
+                    <div
+                        style="position: absolute; top: 10px; right: 10px; z-index: 10; background: rgba(0,0,0,0.5); padding: 5px; border-radius: 8px;">
+                        <a href="{% url 'edit_project' project.pk %}" style="color: #fff; margin-right: 5px;"><i
+                                class="fa-solid fa-pen"></i></a>
+                        <form action="{% url 'delete_project' project.pk %}" method="post" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit"
+                                style="background: none; border: none; color: #ef4444; cursor: pointer;"
+                                onclick="return confirm('Delete {{ project.title }}?')"><i
+                                    class="fa-solid fa-trash"></i></button>
+                        </form>
+                    </div>
+                    <div class="project-image">
+                        {% if project.image %}
+                        <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                        {% else %}
+                        <div class="placeholder-project"><i class="fa-solid fa-code"></i></div>
+                        {% endif %}
+                    </div>
+                    <div class="project-info">
+                        <h3>{{ project.title }}</h3>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+</style>
+{% endblock %}

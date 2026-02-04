@@ -1,0 +1,116 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<section id="hero" class="hero-section">
+    <div class="container hero-content">
+        <h1 class="fade-in">Hi, I'm <span class="highlight">{{ about.name }}</span></h1>
+        <p class="subtitle fade-in delay-1">{{ about.role }}</p>
+        <div class="buttons fade-in delay-2">
+            <a href="#projects" class="btn btn-primary">View Work</a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="section">
+    <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+            <div class="about-image glass-card">
+                {% if about.profile_image %}
+                <img src="{{ about.profile_image.url }}" alt="Profile">
+                {% else %}
+                <img src="{% static 'portfolio/images/me.png' %}" alt="Profile" onerror="this.style.display='none';">
+                {% endif %}
+            </div>
+            <div class="about-text glass-card">
+                <h3>{{ about.title|default:"Who, I am" }}</h3>
+                <p>{{ about.bio|linebreaksbr }}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="section">
+    <div class="container">
+        <h2 class="section-title">My Skills</h2>
+        <div class="skills-container">
+            {% regroup skills by get_category_display as skill_list %}
+            {% for category in skill_list %}
+            <div class="skill-category">
+                <h3 class="category-title">{{ category.grouper }}</h3>
+                <div class="skills-grid">
+                    {% for skill in category.list %}
+                    <div class="skill-card glass-card">
+                        <i class="{{ skill.icon_class }}"></i>
+                        <h4>{{ skill.name }}</h4>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: {{ skill.proficiency }}%;"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% empty %}
+            <p>No skills added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="section">
+    <div class="container">
+        <h2 class="section-title">Recent Projects</h2>
+        <div class="projects-grid">
+            {% for project in projects %}
+            <div class="project-card glass-card">
+                <div class="project-image">
+                    {% if project.image %}
+                    <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                    {% else %}
+                    <div class="placeholder-project"><i class="fa-solid fa-code"></i></div>
+                    {% endif %}
+                </div>
+                <div class="project-info">
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.description|truncatewords:20 }}</p>
+                    <div class="project-links">
+                        {% if project.live_link %}
+                        <a href="{{ project.live_link }}" target="_blank" class="btn-sm"><i
+                                class="fa-solid fa-globe"></i> Live</a>
+                        {% endif %}
+                        {% if project.github_link %}
+                        <a href="https://github.com/LuckyMeCruz" target="_blank" class="btn-sm"><i
+                                class="fa-brands fa-github"></i> Code</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No projects added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="section">
+    <div class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-card glass-card">
+            <p>Interested in working together? Let's connect!</p>
+            <a href="mailto:email@example.com" class="btn btn-primary">Say Hello</a>
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
